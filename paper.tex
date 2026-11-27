@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\author{Aky-lab}
+\date{Research draft, 27 November 2026}
+\title{A ranked-degree obstruction to graceful leaf insertion}
+\begin{document}\maketitle
+\begin{abstract}
+In a graph with one edge of each difference $1,\ldots,m$, the degrees
+in rank order determine the degree vector of an auxiliary simple graph.
+Its entries are the tail sums of the ranked degrees minus one per term.
+We use a graphicality inequality to give infinitely many gracefully
+labeled trees with a prescribed leaf extension for which every insertion
+slot fails, even under arbitrary rewiring preserving the degree at each
+rank. Two explicit disjoint transpositions give a graceful labeling of
+each target.
+\end{abstract}
+
+\section{Reading a degree sequence from edge starts}
+Work on the fixed vertex ranks $0,\ldots,m$. Suppose there is one edge
+of each difference $d=1,\ldots,m$, with endpoints $(a_d,a_d+d)$.
+Dagal and Hugo \cite{dh} group graceful incidence matrices using the
+degrees of their original graphs. Here we keep track of which rank
+owns each degree and use the starts of the difference diagonals to
+produce a second simple graph.
+
+\begin{theorem}
+If $\delta_i$ is the degree at rank $i$, the integers
+\[
+ b_j=\sum_{i=j+1}^{m}(\delta_i-1),\qquad 0\le j<m,
+\]
+are the degrees, in the indicated order, of a simple graph on
+$0,\ldots,m-1$. For a tree these degrees are weakly decreasing.
+\end{theorem}
+\begin{proof}
+For each $d$ insert into an auxiliary graph all pairs $(i,i+d)$ with
+$0\le i<a_d$. The last endpoint is at most $m-1$. Distinct
+differences cannot insert the same edge. To see the degrees, start
+with every $a_d=0$, the star at zero. Its prefix degree sum through
+$j<m$ is $m+j$ and the auxiliary graph is empty. Increasing one start
+from $i$ to $i+1$ slides both ends of the corresponding original
+edge up one. The prefix sum decreases by one exactly at $j=i,i+d$,
+which are the endpoints of the newly inserted auxiliary edge.
+Consequently its degree at $j$ is $m+j-\sum_{i=0}^j\delta_i$.
+The handshake identity gives the formula. For a tree all original
+degrees are positive and $b_j-b_{j+1}=\delta_{j+1}-1$.
+\end{proof}
+
+Counting the incidences of the first $k$ auxiliary vertices gives
+the necessary Erd\H{o}s--Gallai inequality \cite{eg}
+\[
+ \sum_{i<k} b_i \ \le\ k(k-1)+\sum_{i\ge k}\min(k,b_i).
+\]
+The first term bounds the twice-counted internal edges and each other
+vertex contributes at most $\min(k,b_i)$. Thus a violation rules out
+every realization having those ranked degrees and the full palette,
+even if disconnected realizations are allowed.
+
+\section{Every insertion slot can fail}
+\begin{theorem}
+For every $s\ge0$ take the donor on ranks $0,\ldots,4+s$ with edges
+$12,24,03,04$ and pendant edges from zero to $5,\ldots,4+s$.
+Attach a new leaf at vertex 2. No insertion of its rank preserving
+the old order produces ranked degrees compatible with a full difference
+palette, even after degree-preserving rewiring. A fixed pair of
+transpositions after one insertion realizes the original target shape
+gracefully for every $s$.
+\end{theorem}
+\begin{proof}
+The donor uses each length once. First let $s=0$. The old vertices
+after attachment have degrees $(2,1,3,1,2)$ in the donor order.
+Insert a degree one at each possible rank. The formula gives the
+following failed inequalities, with sides evaluated at the listed $k$.
+\[
+\begin{array}{c|c|c|rr}
+\text{new rank}&(b_0,\ldots,b_4)&k&\text{left}&\text{right}\\ \hline
+0&(4,3,3,1,1)&3&10&8\\
+1,2&(3,3,3,1,1)&3&9&8\\
+3,4&(3,3,1,1,1)&2&6&5\\
+5&(3,3,1,1,0)&2&6&4
+\end{array}
+\]
+For positive $s$, insertion at zero puts leaves at both extremes.
+With $m=5+s$ this forces $b_0=m-1$ and $b_{m-1}=0$, a universal
+vertex and an isolated vertex in the same auxiliary graph.
+At any other insertion, rank zero remains the padded hub.
+Remove the last $s$ degree-one entries and reduce its degree by $s$.
+Each deletion of a trailing one removes a trailing zero of the auxiliary
+vector and the change at rank zero affects none of the remaining tail
+sums. Graphicality would imply graphicality after deleting these isolated
+vertices, contradicting a row of the table. This reduction works even
+when the inserted leaf itself lies in the trailing run of ones.
+
+For the repair, insert the new leaf at rank 3 and transpose ranks
+$(1,2)$ and $(4,5)$. The old five vertices receive $0,2,1,5,4$,
+respectively. Their four original edges have differences $1,3,5,4$,
+and the prescribed new edge supplies 2. The padding leaves supply
+all remaining lengths $6,\ldots,5+s$.
+\end{proof}
+
+Graphicality is a necessary test. Reconstructing a prescribed tree
+also requires a realization with an initial segment on each difference
+diagonal and with the right boundary edges. For example, the following ranked profile and auxiliary degrees illustrate the distinction:
+\[ (3,1,3,1,1,3,1,1,2)\qquad\longmapsto\qquad(5,5,3,3,3,1,1,1). \]
+Exhaustive enumeration of the $8!$ choices of starts at eight edges
+finds exactly two boundary rows for this profile,
+$(2,4,2,1,0,2,0,0)$ and $(4,1,2,2,0,2,0,0)$.
+Both contain the cycle $0,5,2,8,0$. Either row alone gives a
+counterexample to Conjecture~4.1 as stated in version~1 of \cite{dh}:
+every vertex has positive degree, yet the graph contains a cycle.
+The enumeration establishes the stronger fact that the same ranked
+profile has no tree realization with the full palette. This last calculation is finite;
+the obstruction and repair above hold for every padding size by proof.
+
+\begin{thebibliography}{9}
+\bibitem{dh} K.~A.~P. Dagal and K.~K. Hugo,
+\href{https://doi.org/10.21203/rs.3.rs-3837190/v1}{Classification
+of $n\times(n-1)$ incidence matrices of gracefully labeled simple
+graphs}, Research Square preprint.
+\bibitem{eg} P.~Erd\H{o}s and T.~Gallai, Gr\'afok el\H{o}\'irt foksz\'am\'u
+pontokkal, \emph{Mat. Lapok} \textbf{11} (1960), 264--274.
+\end{thebibliography}
+\end{document}
