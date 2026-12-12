@@ -4,8 +4,9 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
-\author{Aky-lab}
-\date{Research draft, 27 November 2026}
+\author{Akram Younso\\ \small Project director and contact person, Aky-lab\\
+\small\href{mailto:AkramYounso@protonmail.com}{\texttt{AkramYounso@protonmail.com}}}
+\date{12 December 2026}
 \title{A ranked-degree obstruction to graceful leaf insertion}
 \begin{document}\maketitle
 \begin{abstract}
@@ -16,7 +17,7 @@ We use a graphicality inequality to give infinitely many gracefully
 labeled trees with a prescribed leaf extension for which every insertion
 slot fails, even under arbitrary rewiring preserving the degree at each
 rank. Two explicit disjoint transpositions give a graceful labeling of
-each target.
+each target. We also exhibit arbitrarily large ranked profiles with exactly two full-spectrum realizations, both cyclic.
 \end{abstract}
 
 \section{Reading a degree sequence from edge starts}
@@ -115,6 +116,21 @@ The enumeration establishes the stronger fact that the same ranked
 profile has no tree realization with the full palette. This last calculation is finite;
 the obstruction and repair above hold for every padding size by proof.
 
+\paragraph{Persistence of the two realizations.}
+For each $s\ge0$ increase the first entry of the displayed profile by
+$s$ and append $s$ ones. Exactly two full-spectrum graphs still realize
+this ranked vector, both cyclic. Indeed at the current maximum rank $m$
+the edge $0m$ is forced by its length. When the last degree is one this
+is its only incident edge. Stripping the top $s$ vertices thus recovers
+the displayed profile, and conversely each original graph extends
+uniquely by the forced edges. The auxiliary degrees merely acquire
+trailing zeros. This yields arbitrarily large graphical auxiliary
+sequences for which the full spectrum and the ranked degrees can
+coexist but no tree realizes both.
+
+\paragraph{Project and research support.}
+Akram Younso directed the project and serves as contact. AI agents developed the arguments and verification code. Codex prepared and checked the manuscript. We welcome support from AI laboratories for model access and computing time to extend the proofs and their formal verification.
+
 \begin{thebibliography}{9}
 \bibitem{dh} K.~A.~P. Dagal and K.~K. Hugo,
 \href{https://doi.org/10.21203/rs.3.rs-3837190/v1}{Classification
@@ -123,4 +139,4 @@ graphs}, Research Square preprint.
 \bibitem{eg} P.~Erd\H{o}s and T.~Gallai, Gr\'afok el\H{o}\'irt foksz\'am\'u
 pontokkal, \emph{Mat. Lapok} \textbf{11} (1960), 264--274.
 \end{thebibliography}
-\end{document}
+\smallskip\noindent{\small Manuscript and TeX source licensed under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}\end{document}
